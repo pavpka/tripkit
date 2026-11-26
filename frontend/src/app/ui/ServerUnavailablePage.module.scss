@@ -1,0 +1,28 @@
+.server-unavailable {
+    position: fixed;
+    inset: 0;
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 16px;
+    padding: 50px;
+    background-color: var(--color-bg);
+    text-align: center;
+
+    p {
+        max-width: 420px;
+        color: var(--color-muted);
+        font-size: 14px;
+        line-height: 1.5;
+    }
+    .icon {
+        width: 200px;
+    }
+    .refresh-icon {
+        width: 16px;
+        height: 16px;
+        vertical-align: text-bottom;
+    }
+}

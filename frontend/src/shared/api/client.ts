@@ -16,6 +16,12 @@ export class ApiError extends Error {
     }
 }
 
+
+export function isServerUnavailableError(error: unknown): boolean {
+    if (error instanceof ApiError) return error.status >= 500;
+    return error instanceof Error && error.name !== 'AbortError';
+}
+
 function buildHeaders(init?: HeadersInit): Headers {
     const headers = new Headers(init);
     if (!headers.has('Content-Type'))
