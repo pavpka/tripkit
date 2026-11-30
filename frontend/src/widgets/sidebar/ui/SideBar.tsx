@@ -1,5 +1,6 @@
 import { NavLink } from 'react-router';
 import styles from './SideBar.module.scss';
+import { UserMenu } from './UserMenu';
 
 export function SideBar() {
     const linkClass = ({ isActive }: { isActive: boolean }) =>
@@ -36,9 +37,10 @@ export function SideBar() {
                     Настройки
                 </NavLink>
             </nav>
-            <div style={{ position: 'absolute', bottom: '20px' }}>
+            <div>
                 <h5>Ближайшая поездка:</h5>
             </div>
+            <UserMenu />
         </aside>
     );
 }

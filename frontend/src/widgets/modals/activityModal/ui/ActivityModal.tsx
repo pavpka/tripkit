@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import styles from './ActivityModal.module.scss';
 import ReactDOM from 'react-dom';
 import { Button } from '@/shared/ui/Button';
@@ -12,16 +12,17 @@ import { SegmentControl } from '@/shared/ui/SegmentControl';
 import { tripQueries } from '@/entities/trip';
 import { DropDown } from '@/shared/ui/DropDown';
 import { TimeRangeInput } from '@/shared/ui/TimeRangeInput';
+import { useOutsideClick } from '@/shared/lib/dom';
 
 export function ActivityModal({ onClose, thisDay, order }: { onClose: () => void, thisDay: Day | null, order: number }) {
     const { tripId = '' } = useParams();
     const createActivity = useCreateActivity(tripId);
-    
+
     const modalRef = useRef<HTMLDivElement>(null);
 
     const [bookedStatus, setBookedStatus] = useState<null | 'todo' | 'booked'>(null);
 
-    
+
     const { data: trip = null } = useQuery(tripQueries.detail(tripId));
     const { data: tripDays = [] } = useQuery(dayQueries.byTrip(tripId));
     const days = [
@@ -43,24 +44,8 @@ export function ActivityModal({ onClose, thisDay, order }: { onClose: () => void
     const [cost, setCost] = useState<string | null>(null);
     const [note, setNote] = useState<string | null>(null);
 
-    useEffect(() => {
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') onClose();
-        };
-        const handleClickOutside = (e: MouseEvent) => {
-            if (
-                modalRef.current &&
-                !modalRef.current.contains(e.target as Node)
-            )
-                onClose();
-        };
-        window.addEventListener('keydown', handleKeyDown);
-        window.addEventListener('mousedown', handleClickOutside);
-        return () => {
-            window.removeEventListener('keydown', handleKeyDown);
-            window.removeEventListener('mousedown', handleClickOutside);
-        };
-    }, [onClose]);
+    useOutsideClick(modalRef, onClose);
+
     const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();
 

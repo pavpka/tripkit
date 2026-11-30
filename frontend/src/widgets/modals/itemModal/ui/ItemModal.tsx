@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from 'react';
+import { useRef, useState } from 'react';
 import ReactDOM from 'react-dom';
 import styles from './ItemModal.module.scss';
 import { Button } from '@/shared/ui/Button';
@@ -13,6 +13,7 @@ import {
     type PackingCategory,
     type PackingItem,
 } from '@/entities/packing-item';
+import { useOutsideClick } from '@/shared/lib/dom';
 
 type ItemModalProps = {
     onClose: () => void;
@@ -41,24 +42,7 @@ export function ItemModal({
 
     const isPending = createItem.isPending || updateItem.isPending;
 
-    useEffect(() => {
-        const handleKeyDown = (e: KeyboardEvent) => {
-            if (e.key === 'Escape') onClose();
-        };
-        const handleClickOutside = (e: MouseEvent) => {
-            if (
-                modalRef.current &&
-                !modalRef.current.contains(e.target as Node)
-            )
-                onClose();
-        };
-        window.addEventListener('keydown', handleKeyDown);
-        window.addEventListener('mousedown', handleClickOutside);
-        return () => {
-            window.removeEventListener('keydown', handleKeyDown);
-            window.removeEventListener('mousedown', handleClickOutside);
-        };
-    }, [onClose]);
+    useOutsideClick(modalRef, onClose);
 
     const onSubmit = (e: React.FormEvent<HTMLFormElement>) => {
         e.preventDefault();

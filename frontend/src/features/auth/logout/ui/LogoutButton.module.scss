@@ -1,0 +1,19 @@
+.logout-button {
+    button {
+        width: 100%;
+        text-align: start;
+        color: var(--color-bad-ink);
+        border-radius: 16px;
+        padding: 10px;
+
+        img {
+            vertical-align: text-top;
+            filter: brightness(0) saturate(100%) invert(22%) sepia(56%) saturate(2250%) hue-rotate(316deg) brightness(91%) contrast(95%);
+        }
+
+        &:hover {
+            background: var(--color-bad-soft);
+
+        }
+    }
+}
