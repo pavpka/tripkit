@@ -1,5 +1,7 @@
-.welcomePage {
+.welcome-page {
     padding: 27px 56px;
+    text-align: start;
+    position: relative;
 
     a {
         text-decoration: none;
@@ -8,6 +10,7 @@
 
     h1 {
         font-family: var(--font-display);
+        line-height: 1.2;
     }
 
     .highlight {
@@ -18,20 +21,32 @@
         display: flex;
         flex-direction: column;
         align-items: center;
+        position: relative;
+        z-index: 1;
+
+        >* {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+
+            @media (max-width: 1100px) {
+                grid-template-columns: 1fr;
+            }
+        }
     }
 
     .description {
         margin: 24px 0;
         color: var(--color-muted);
-        width: 45%;
         font-size: 18px;
         font-weight: 600;
     }
 
-    .buttonContainer {
+    .button-container {
         display: flex;
+        position: relative;
         flex-direction: column;
-        align-items: center;
+        align-items: flex-start;
+        z-index: 20;
 
         button {
             padding: 16px 32px;
@@ -58,6 +73,8 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    position: relative;
+    z-index: 1;
     padding: 12px 0 16px;
     margin-bottom: 50px;
 }
@@ -72,5 +89,238 @@
     button {
         background-color: transparent;
         color: var(--color-text)
+    }
+}
+
+.line {
+    position: absolute;
+    top: -130px;
+    left: -50px;
+    z-index: 15;
+    pointer-events: none;
+}
+
+.general-info,
+.itinerary-info,
+.budget-info,
+.item-list-info {
+    margin-bottom: 180px;
+}
+
+.left-side {
+    position: relative;
+    z-index: 2;
+}
+
+.right-side {
+    position: relative;
+    z-index: 1;
+
+}
+
+.glow-container {
+    position: absolute;
+    top: 0;
+    bottom: 0;
+    left: -400px;
+    right: -92px;
+    overflow-x: clip;
+    pointer-events: none;
+    z-index: 0;
+}
+
+.glow1 {
+    width: 750px;
+    height: 600px;
+    background-color: var(--color-accent-line);
+    position: absolute;
+    border-radius: 320px;
+    opacity: 0.6;
+    top: -70px;
+    left: 377px;
+    filter: blur(30px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.glow2 {
+    width: 500px;
+    height: 360px;
+    background-color: var(--color-accent-line);
+    position: absolute;
+    border-radius: 320px;
+    opacity: 0.65;
+    filter: blur(30px);
+    top: 260px;
+    left: 727px;
+    pointer-events: none;
+}
+
+.glow3 {
+    width: 900px;
+    height: 610px;
+    background-color: var(--color-accent-line);
+    position: absolute;
+    border-radius: 320px;
+    opacity: 0.6;
+    top: 70px;
+    left: 160px;
+    filter: blur(30px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.glow4 {
+    width: 800px;
+    height: 520px;
+    background-color: var(--color-accent-line);
+    position: absolute;
+    border-radius: 320px;
+    opacity: 0.6;
+    top: -10px;
+    left: 380px;
+    filter: blur(30px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.glow5 {
+    width: 800px;
+    height: 500px;
+    background-color: var(--color-accent-line);
+    position: absolute;
+    border-radius: 320px;
+    opacity: 0.6;
+    top: 0;
+    left: 230px;
+    filter: blur(30px);
+    pointer-events: none;
+    z-index: 0;
+}
+
+.trip-overview-img {
+    height: 300px;
+    z-index: 10;
+    position: relative;
+    left: 70px;
+    transform: rotate(-3deg);
+}
+
+.badge-card-img {
+    height: 95px;
+    z-index: 10;
+    position: relative;
+    left: 80px;
+    top: 30px;
+    transform: rotate(-1.5deg);
+    vertical-align: top;
+}
+
+.ring-card-img {
+    height: 190px;
+    z-index: 10;
+    position: relative;
+    left: 110px;
+    top: 20px;
+    transform: rotate(8deg);
+}
+
+.itinerary-info {
+    .right-side {
+        padding-left: 70px;
+    }
+
+    .left-side {
+        .day-card1-img {
+            position: relative;
+            width: 470px;
+            z-index: 9;
+            left: 100px;
+            transform: rotate(-4deg);
+        }
+
+        .day-card2-img {
+            position: relative;
+            width: 470px;
+            z-index: 10;
+            left: 100px;
+            top: -10px;
+            transform: rotate(3deg);
+        }
+    }
+}
+
+.budget-info {
+    .right-side {
+        .budget-card-img {
+            width: 490px;
+            z-index: 9;
+            position: relative;
+            left: 70px;
+            top: 20px;
+            transform: rotate(-3deg);
+        }
+
+        .itinerary-img {
+            width: 360px;
+            z-index: 9;
+            position: relative;
+            left: 80px;
+            top: 20px;
+            transform: rotate(-4deg);
+            vertical-align: top;
+        }
+
+        .by-category-img {
+            width: 310px;
+            z-index: 10;
+            position: relative;
+            left: -5px;
+            top: 0px;
+            transform: rotate(6deg);
+        }
+    }
+    .left-side {
+        padding-right: 70px;
+    }
+}
+
+.item-list-info {
+    .right-side {
+        padding-left: 70px;
+    }
+}
+
+@media (max-width: 1100px) {
+    .left-side {
+        padding-right: 0;
+    }
+
+    .right-side {
+        display: flex;
+        flex-wrap: wrap;
+        align-items: flex-start;
+        justify-content: center;
+        gap: 16px;
+        margin-top: 40px;
+    }
+
+    .trip-overview-img,
+    .badge-card-img,
+    .ring-card-img {
+        position: static;
+        height: auto;
+    }
+
+    .trip-overview-img {
+        width: min(100%, 460px);
+    }
+
+    .badge-card-img {
+        width: min(100%, 280px);
+    }
+
+    .ring-card-img {
+        width: min(100%, 230px);
     }
 }
